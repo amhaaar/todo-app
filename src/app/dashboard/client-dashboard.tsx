@@ -15,7 +15,7 @@ export default function ClientDashboard({ ownedTasks, collabTasks }: ClientDashb
   const [tasks, setTasks] = useState<Task[]>(ownedTasks);
 
   function handleTaskCreated(newTask: Task) {
-    setTasks((prev) => [...prev, newTask]); 
+    ownedTasks.push(newTask); 
   }
 
   function handleTaskUpdated(updatedTask: Task) {

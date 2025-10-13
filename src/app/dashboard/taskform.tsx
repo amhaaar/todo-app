@@ -3,10 +3,13 @@
 import { useState } from "react";
 import { createTask } from "@/app/actions/task-actions";
 import type { Task } from "@/db/schema";
+import { useRouter } from "next/navigation";
 
 interface TaskFormProps {
   onTaskCreated?: (newTask: Task) => void;
 }
+
+
 
 export default function TaskForm({ onTaskCreated }: TaskFormProps) {
   const [title, setTitle] = useState("");
@@ -14,6 +17,9 @@ export default function TaskForm({ onTaskCreated }: TaskFormProps) {
   const [priority, setPriority] = useState<"low" | "medium" | "high">("medium");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+   const router = useRouter()
+
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,6 +31,7 @@ export default function TaskForm({ onTaskCreated }: TaskFormProps) {
     try {
       const newTask = await createTask({ title, dueDate, priority });
       setTitle(""); 
+      router.refresh();
 
       if (onTaskCreated) {
         onTaskCreated(newTask);
